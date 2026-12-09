@@ -1,0 +1,53 @@
+# CI Impact Plan
+
+Select relevant blocking tests from a supplied test index using changed paths, tags and explicit coverage metadata; estimate a repeated-run count for a target flake confidence.
+
+**Paid API:** `POST /v1/plan` — 0.04 USDC on Base with x402. **Free example:** `GET /example`. **Health:** `GET /health`.
+
+## Example request
+
+```json
+{
+  "changed_paths": [
+    "src/auth/session.ts"
+  ],
+  "tests": [
+    {
+      "name": "session unit",
+      "paths": [
+        "src/auth/"
+      ],
+      "tags": [
+        "auth",
+        "unit"
+      ],
+      "seconds": 18
+    },
+    {
+      "name": "checkout e2e",
+      "paths": [
+        "src/checkout/"
+      ],
+      "tags": [
+        "checkout",
+        "e2e"
+      ],
+      "seconds": 92
+    }
+  ],
+  "confidence": 0.95,
+  "expected_pass_rate": 0.98
+}
+```
+
+## Deploy
+
+Requires Node.js and a Cloudflare account. `npm ci`, then `npm run deploy`. The included `PAY_TO` is the existing shared public Base recipient. Never send a payment without the caller's explicit authorization.
+
+## Scope and privacy
+
+The planner uses only supplied paths and test metadata; it does not execute tests or connect to a CI provider. The service returns a deterministic report and does not retain request bodies. Review all output before acting on it.
+
+Contact: jeremy@jeremycarter.ca
+
+MIT License.
