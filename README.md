@@ -1,6 +1,6 @@
 # CI Impact Plan
 
-Select relevant blocking tests from a supplied test index using changed paths, tags and explicit coverage metadata; estimate a repeated-run count for a target flake confidence.
+Select relevant blocking tests from supplied coverage metadata and estimate how many independent runs are needed for a target probability of observing at least one failure. The flake estimate is a model based on the supplied expected pass rate, not measured CI history.
 
 **Paid API:** `POST /v1/plan` — 0.04 USDC on Base with x402. **Free example:** `GET /example`. **Health:** `GET /health`.
 
