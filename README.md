@@ -1,6 +1,6 @@
 # CI Impact Plan
 
-Select relevant blocking tests from a supplied test index using changed paths, tags and explicit coverage metadata; estimate a repeated-run count for a target flake confidence.
+Select relevant blocking tests from supplied coverage metadata and estimate how many independent runs are needed for a target probability of observing at least one failure. The estimate uses the supplied pass rate and assumes independent runs; it is not measured CI history. The `/v1/plan` response keeps `expected_pass_rate`, `confidence`, and the deprecated `consecutive_passes` alias for compatibility. New clients should use `assumed_pass_rate`, `detection_confidence`, and `independent_runs_required`; `assumed_failure_probability_per_run` is returned without fixed-decimal rounding.
 
 **Paid API:** `POST /v1/plan` — 0.04 USDC on Base with x402. **Free example:** `GET /example`. **Health:** `GET /health`.
 
