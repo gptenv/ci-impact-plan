@@ -4,6 +4,9 @@ Select relevant blocking tests from supplied coverage metadata and estimate how 
 
 **Paid API:** `POST /v1/plan` — 0.04 USDC on Base with x402. **Free example:** `GET /example`. **Health:** `GET /health`.
 
+**Support development:** [Sponsor defcron](https://github.com/sponsors/defcron) or [Sponsor gptenv](https://github.com/sponsors/gptenv).
+
+
 ## Example request
 
 ```json
@@ -49,9 +52,5 @@ Requires Node.js and a Cloudflare account. `npm ci`, then `npm run deploy`. The 
 The planner uses only supplied paths and test metadata; it does not execute tests or connect to a CI provider. The service returns a deterministic report and does not retain request bodies. Review all output before acting on it.
 
 Contact: jeremy@jeremycarter.ca
-
-## Support
-
-If this tool saves you time, you can sponsor its development: [defcron](https://github.com/sponsors/defcron) or [gptenv](https://github.com/sponsors/gptenv).
 
 MIT License.
